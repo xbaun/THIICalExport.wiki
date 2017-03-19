@@ -135,3 +135,6 @@ e.g.
 service=thiapp&method=mensa&session=<SESSION ID>&format=json
 ```
 
+#### Response
+
+See Wiki-Page: [Example Response: Mensa Menu](https://github.com/xbaun/THIICalExport/wiki/Example-Response:-Mensa-Menu)
