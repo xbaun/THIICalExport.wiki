@@ -1,1 +1,1 @@
-Welcome to the THIICalExport wiki!
+See: [WebAPI Documenation](https://github.com/xbaun/THIICalExport/wiki/THIApp-WebAPI-Documenation)
