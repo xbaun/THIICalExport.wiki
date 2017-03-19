@@ -1,15 +1,21 @@
 ## Common API call settings
 
-|                 |                                                         |
+| Paramter        | Value                                                   |
 |-----------------|---------------------------------------------------------|
-| URL             | `https://hiplan.thi.de/webservice/production/index.php` |
+| Host            | `https://hiplan.thi.de/webservice/production/index.php` |
 | HTTP-Method     | `POST` |
 | Content-Type    | `application/x-www-form-urlencoded` |
 
-The Server response is always a JSON Object.
+* The server response is always a JSON Object.
+* The server always answers with status `200`
+
+-----
 
 ## Session Managment
 ### Verify Session
+
+Check if a Session-ID is still valid.
+
 #### Request Body
 
 |  Name | Value | Desc |
@@ -54,9 +60,8 @@ e.g.:
 | service  | `session` ||
 | method   | `open` ||
 | format   | `json` ||
-| username | `<THI USERNAME>` ||
+| username | `<USERNAME>` ||
 | passwd   | `<PASSWORD>` ||
-
 
 #### Response
 
@@ -64,7 +69,7 @@ e.g.:
 |--------|------------|------|
 | date   | `<DATE>`   | "18.03.2017 |
 | time   | `<TIME>`   | "21:37:22"  |
-| data   | `<ARRA>`   | --- |
+| data   | `<ARRAY>`  | --- |
 | status | `<NUMBER>` | --- |
 
 
@@ -85,17 +90,46 @@ e.g.:
 {"date":"19.03.2017","time":"12:56:10","data":"Wrong credentials","status":-103}
 ```
 
+-----
 
-## Calendar Data
+## Get Calendar Data
+
+Read the student schedule.
+
 #### Request Body
 
-|  Name   | Value | Desc |
-|---------|-------|------|
-|service  | `thiapp` ||
-|method   | `stpl` ||
-|format   | `json` ||
-|session  | `<SESSION ID>` | A valid session id |
-|day      | `<START DAY>` ||
-|month    | `<START MONTH>` ||
-|year     | `<START YEAR>` ||
-|details  | `0` | Unknwon ||
+|  Name    | Value           | Desc |
+|----------|-----------------|------|
+| service  | `thiapp`        ||
+| method   | `stpl`          ||
+| format   | `json`          ||
+| session  | `<SESSION ID>`  | A valid session id |
+| day      | `<START DAY>`   ||
+| month    | `<START MONTH>` ||
+| year     | `<START YEAR>`  ||
+| details  | `0`             | TODO: Unknwon purpose |
+
+e.g.:
+```
+service=thiapp&method=stpl&format=json&session=<SESSION ID>&day=13&month=03&year=2017&details=0
+```
+
+#### Response
+
+-----
+
+## Get Mensa Menu
+#### Request Body
+
+| Key     	| Value    	 |   	|
+|---------	|----------	 |---	|
+| service 	| `thiapp` 	 |   	|
+| method  	| `mesna`  	 |   	|
+| format  	| `json`   	 |   	|
+| session       | `<SESSION ID>` | A valid Session-ID |
+
+e.g.
+```
+service=thiapp&method=mensa&session=<SESSION ID>&format=json
+```
+
