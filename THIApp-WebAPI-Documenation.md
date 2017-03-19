@@ -116,6 +116,8 @@ service=thiapp&method=stpl&format=json&session=<SESSION ID>&day=13&month=03&year
 
 #### Response
 
+See Wiki-Page: [Example Response: Calendar](https://github.com/xbaun/THIICalExport/wiki/Example-Response:-Calendar)
+
 -----
 
 ## Get Mensa Menu
