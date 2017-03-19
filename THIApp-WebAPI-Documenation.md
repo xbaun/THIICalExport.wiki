@@ -1,6 +1,4 @@
-# THIApp API Documenation
-
-Common API call settings:
+## Common API call settings
 
 |                 |                                                         |
 |-----------------|---------------------------------------------------------|
